@@ -25,7 +25,7 @@ const CreatedCourseList = ({ courseCreatedByPromise }) => {
       if (result.isConfirmed) {
 
         // start deleting the course
-        fetch(`http://localhost:3000/course/${_id}`, {
+        fetch(`https://course-management-server-fawn.vercel.app/course/${_id}`, {
           method: 'DELETE'
         })
           .then(res => res.json())

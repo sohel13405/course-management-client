@@ -10,14 +10,14 @@ const SocialLogin = ({from}) => {
     const handleGoogleLogin = () =>{
         logInWithGoogle()
         .then(result =>{
-            console.log(result)
+            // console.log(result)
 
             navigate(from || '/')
 
 
         })
         .catch(error =>{
-            console.log(error)
+            // console.log(error)
         })
     }
 

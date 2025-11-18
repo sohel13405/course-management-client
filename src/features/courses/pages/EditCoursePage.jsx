@@ -21,10 +21,10 @@ const EditCoursePage = () => {
         const form = e.target;
         const formData = new FormData(form)
         const updateCourse = Object.fromEntries(formData.entries())
-        console.log(updateCourse)
+        // console.log(updateCourse)
 
         // send updateCourse to DB
-        fetch (`http://localhost:3000/course/${_id}`,{
+        fetch (`https://course-management-server-fawn.vercel.app/course/${_id}`,{
             method: 'PUT',
             headers:{
                 'content-type': 'application/json'

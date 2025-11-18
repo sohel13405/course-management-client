@@ -8,21 +8,10 @@ import Hero from '../features/Hero';
 
 
 
-
-
-
-
-
-
-
 const Home = () => {
     const data = useLoaderData()
     // console.log(data)
    
-
-    
-    
-
 
     return (
         <div>

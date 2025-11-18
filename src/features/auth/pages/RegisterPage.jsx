@@ -19,19 +19,19 @@ const handleRegister = e => {
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    console.log(name,photo,email,password)
+    // console.log(name,photo,email,password)
 
     // create user
     createUser(email,password)
     .then(result =>{
-        console.log(result)
+        // console.log(result)
 
         updateUser({displayName:name, photoURL : photo})
         .then(()=>{
             setUser({displayName:name, photoURL:photo})
         })
         .catch((error)=>{
-            console.log(error)
+            // console.log(error)
         })
 
          Swal.fire({
@@ -46,7 +46,7 @@ const handleRegister = e => {
 
     })
     .catch(error =>{
-        console.log(error)
+        // console.log(error)
     })
 
 }

@@ -22,11 +22,11 @@ const handleLogin = e =>{
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-    console.log(email,password)
+    // console.log(email,password)
     // create login
     logIn(email,password)
     .then(result =>{
-        console.log(result)
+        // console.log(result)
 
         Swal.fire({
             position: "center",
@@ -41,7 +41,7 @@ const handleLogin = e =>{
 
     })
     .catch(error =>{
-        console.log(error)
+        // console.log(error)
     })
 
 

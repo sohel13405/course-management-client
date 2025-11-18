@@ -1,4 +1,4 @@
 export const courseCreatedByPromise = email =>{
-    return fetch(`http://localhost:3000/course?email=${email}`)
+    return fetch(`https://course-management-server-fawn.vercel.app/course?email=${email}`)
      .then(res => res.json())
 }

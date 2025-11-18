@@ -22,9 +22,12 @@ const CoursesList = ({ myCoursesPromise }) => {
 
     try {
       const res = await fetch(
-        `http://localhost:3000/usersApplicants/${courseId}`,
+        `https://course-management-server-fawn.vercel.app/usersApplicants/${courseId}`,
         {
           method: "DELETE",
+          headers: {
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         }
       );
 

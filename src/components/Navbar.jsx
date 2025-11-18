@@ -18,7 +18,7 @@ const Navbar = () => {
   const handleLogOut = () => {
     logOut()
       .then(result => {
-        console.log(result)
+        // console.log(result)
 
         Swal.fire({
           position: "center",
@@ -31,7 +31,7 @@ const Navbar = () => {
 
       })
       .catch(error => {
-        console.log(error)
+        // console.log(error)
 
 
       })

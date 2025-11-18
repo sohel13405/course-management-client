@@ -45,19 +45,19 @@ const AuthProvider = ({children}) => {
             if(currentUser?.email){
                 const userData = { email: currentUser.email};
 
-                axios.post('http://localhost:3000/jwt', userData,{
+                axios.post('https://course-management-server-fawn.vercel.app/jwt', userData,{
                     withCredentials:true
                 })
                 .then(res =>{
-                    console.log(res.data)
+                    // console.log(res.data)
                 })
-                .catch(error => console.log(error))
+                // .catch(error => console.log(error))
 
             }
 
 
 
-            console.log('user in the auth state change',currentUser)
+            // console.log('user in the auth state change',currentUser)
         })
         return()=>{
             unsubsCribe()

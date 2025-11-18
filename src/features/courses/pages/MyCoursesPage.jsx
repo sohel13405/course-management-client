@@ -4,8 +4,11 @@ import { AuthContext } from '../../auth/context/AuthContext';
 
 
 const myCoursesPromise = email =>{
-    return fetch(`http://localhost:3000/usersApplicants?email=${email}`,{
-        credentials:'include'
+    return fetch(`https://course-management-server-fawn.vercel.app/usersApplicants?email=${email}`,{
+        credentials:'include',
+        // headers: {
+        //     authorization: `Bearer ${localStorage.getItem("token")}`,
+        //   }
     }).then(res => res.json())
 }
 
@@ -14,6 +17,11 @@ const MyCoursesPage = () => {
 
 
 const {user} = use(AuthContext)
+
+if (!user?.email) return <p>Loading user...</p>;
+
+
+
     return (
 
         <div>

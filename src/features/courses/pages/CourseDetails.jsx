@@ -14,7 +14,7 @@ const CourseDetails = () => {
     const {id: courseId} = useParams()
     
     const {user, loading} = use (AuthContext)
-    console.log(courseId,user)
+    // console.log(courseId,user)
 
     
 
@@ -24,14 +24,16 @@ const CourseDetails = () => {
     useEffect(() => {
         if (user) {
           axios
-            .get(`http://localhost:3000/usersApplicants?email=${user.email}&courseId=${courseId}`)
+            .get(`https://course-management-server-fawn.vercel.app/usersApplicants?email=${user.email}&courseId=${courseId}`)
             .then((res) => {
               if (res.data?.enrolled) {
                 setIsEnrolled(true);
               }
             })
             
-            .catch((err) => console.log(err));
+            .catch((err) => 
+              console.log(err)
+          );
         }
       }, [user, courseId]);
 
@@ -46,7 +48,7 @@ const CourseDetails = () => {
             applicant: user.email,
           };
     
-          const res = await axios.post("http://localhost:3000/usersApplicants", application);
+          const res = await axios.post("https://course-management-server-fawn.vercel.app/usersApplicants", application);
 
           
     
@@ -63,7 +65,7 @@ const CourseDetails = () => {
             
           }
         } catch (error) {
-          console.log(error);
+          // console.log(error);
           Swal.fire({
             icon: "error",
             title: "Oops...",

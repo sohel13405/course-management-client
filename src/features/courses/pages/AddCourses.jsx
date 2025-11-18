@@ -34,10 +34,10 @@ const AddCourses = () => {
       createdAt: new Date().toISOString(),
     };
 
-    console.log(newCourse);
+    // console.log(newCourse);
 
     try {
-      const res = await fetch("http://localhost:3000/course", {
+      const res = await fetch("https://course-management-server-fawn.vercel.app/course", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newCourse),

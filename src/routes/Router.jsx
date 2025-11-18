@@ -13,6 +13,7 @@ import MyCoursesPage from "../features/courses/pages/MyCoursesPage";
 import MyCreatedCourse from "../features/courses/pages/MyCreatedCourse";
 import EditCoursePage from "../features/courses/pages/EditCoursePage";
 import Error from "../components/Error";
+import Loader from "../components/Loader";
 
 
 
@@ -25,8 +26,9 @@ const router = createBrowserRouter([
       children: [
         {
             index: true,
-            loader: () => fetch('http://localhost:3000/course'),
-            element: <Home></Home>
+            loader: () => fetch('https://course-management-server-fawn.vercel.app/course'),
+            element: <Home></Home>,
+            hydrateFallbackElement: <Loader></Loader>
             
         },
         {
@@ -37,9 +39,10 @@ const router = createBrowserRouter([
         },
         {
             path: '/courses/:id',
-            loader: ({params}) => fetch(`http://localhost:3000/course/${params.id}`),
+            loader: ({params}) => fetch(`https://course-management-server-fawn.vercel.app/course/${params.id}`),
             element: 
-                <CourseDetails></CourseDetails>
+                <CourseDetails></CourseDetails>,
+                hydrateFallbackElement: <Loader></Loader>
            
         },
         {
@@ -50,17 +53,19 @@ const router = createBrowserRouter([
         },
         {
             path: '/myCreatedCourse',
-            loader: ({params})=> fetch(`http://localhost:3000/course/${params.id}`),
+            loader: ({params})=> fetch(`https://course-management-server-fawn.vercel.app/course/${params.id}`),
             element: <PrivateRoute>
                 <MyCreatedCourse></MyCreatedCourse>
-            </PrivateRoute>
+            </PrivateRoute>,
+            hydrateFallbackElement: <Loader></Loader>
         },
         {
             path: '/editCoursePage/:id',
-            loader: ({params})=> fetch(`http://localhost:3000/course/${params.id}`),
+            loader: ({params})=> fetch(`https://course-management-server-fawn.vercel.app/course/${params.id}`),
             element: <PrivateRoute>
                 <EditCoursePage></EditCoursePage>
-            </PrivateRoute>
+            </PrivateRoute>,
+            hydrateFallbackElement: <Loader></Loader>
         },
         {
             path: '/about',

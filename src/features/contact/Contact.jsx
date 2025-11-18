@@ -12,7 +12,7 @@ const handleClick = e =>{
     const form = e.target;
     const text = form.text.value;
     const email = form.email.value;
-    console.log(text,email)
+    // console.log(text,email)
 
 
     Swal.fire({
